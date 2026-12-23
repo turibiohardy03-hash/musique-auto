@@ -1,0 +1,116 @@
+=====================================================
+  OUTIL DE TÉLÉCHARGEMENT DE MUSIQUES YOUTUBE (MP3)
+=====================================================
+
+À QUOI ÇA SERT
+Tu écris une liste de musiques dans le fichier titres.txt.
+Le script cherche chaque musique sur YouTube, enregistre
+les liens, puis télécharge l'audio en MP3.
+
+CE QU'IL Y A DANS CE DOSSIER
+- lisez-moi.txt      : ce guide
+- musiques_auto.py   : le script (ne le modifie pas)
+- titres.txt         : ta liste de musiques (c'est lui que tu modifies)
+
+Après le premier lancement, trois éléments apparaissent :
+- audios/               : tes MP3
+- liens_trouves.txt     : les liens YouTube trouvés
+- deja_telecharges.txt  : la mémoire du script (évite les doublons)
+
+
+-----------------------------------------------------
+PARTIE 1 : INSTALLATION (une seule fois, environ 15 min)
+-----------------------------------------------------
+
+ÉTAPE 1 - Installer Python
+1. Va sur python.org/downloads et clique sur le gros bouton
+   jaune "Download Python".
+2. Ouvre le fichier téléchargé.
+3. AVANT de cliquer sur "Install Now", coche la case en bas :
+   "Add python.exe to PATH". C'est l'erreur la plus fréquente.
+4. Clique sur "Install Now", puis "Close".
+5. Vérification : touche Windows, tape cmd, ouvre
+   "Invite de commandes", puis tape :
+       python --version
+   Tu dois voir "Python 3...".
+
+ÉTAPE 2 - Installer ffmpeg (convertit l'audio en MP3)
+Dans l'invite de commandes, tape :
+       winget install ffmpeg
+Puis FERME la fenêtre et rouvre-en une.
+Vérification :
+       ffmpeg -version
+
+ÉTAPE 3 - Installer yt-dlp (trouve et télécharge les vidéos)
+Dans l'invite de commandes, tape :
+       pip install yt-dlp
+
+
+-----------------------------------------------------
+PARTIE 2 : UTILISATION
+-----------------------------------------------------
+
+1. Ouvre titres.txt avec le Bloc-notes.
+2. Écris une musique par ligne (voir les exemples dans le fichier).
+3. Enregistre le fichier.
+4. Ouvre ce dossier dans l'Explorateur de fichiers.
+5. Clique dans la barre d'adresse en haut, efface son contenu,
+   tape cmd et appuie sur Entrée.
+6. Dans la fenêtre noire, tape :
+       python musiques_auto.py
+7. Attends. Tes MP3 arrivent dans le dossier "audios".
+
+Pour un nouveau lot de musiques : modifie titres.txt et relance
+le script. Les musiques déjà téléchargées sont ignorées.
+
+
+-----------------------------------------------------
+CONSEILS POUR DE BONS RÉSULTATS
+-----------------------------------------------------
+- Plus ta ligne est précise, meilleur est le résultat.
+  Chanson : artiste + titre.
+  Opening d'animé : nom de l'animé + numéro + titre de la chanson.
+- Pendant la recherche, le script affiche le titre de la vidéo
+  trouvée. Vérifie que c'est la bonne.
+- Si une recherche tombe sur une mauvaise version (live, remix,
+  vidéo de paroles), ouvre la bonne vidéo sur YouTube, clique sur
+  Partager, copie le lien et colle-le à la place de la ligne
+  dans titres.txt. Puis supprime la ligne de cette musique dans
+  deja_telecharges.txt pour qu'elle soit retéléchargée.
+- Pour copier un lien, utilise toujours le bouton PARTAGER sous
+  la vidéo. Le lien copié depuis la barre d'adresse peut contenir
+  une playlist entière (...&list=...), mais ce script ne télécharge
+  que la vidéo du lien.
+
+
+-----------------------------------------------------
+EN CAS DE PROBLÈME
+-----------------------------------------------------
+"python n'est pas reconnu"
+  -> La case "Add python.exe to PATH" n'était pas cochée.
+     Réinstalle Python en la cochant.
+
+"ffmpeg not found" ou "ffprobe not found"
+  -> Tu n'as pas fermé et rouvert l'invite de commandes après
+     l'étape 2.
+
+"No such file ... titres.txt"
+  -> Tu n'es pas dans le bon dossier, ou ton fichier s'appelle
+     titres.txt.txt. Dans l'Explorateur, onglet Affichage, coche
+     "Extensions de noms de fichiers" pour le voir.
+
+Les téléchargements échouent d'un coup alors que ça marchait
+  -> YouTube a changé quelque chose. Mets l'outil à jour :
+         pip install -U yt-dlp
+
+Une ligne affiche "ÉCHEC"
+  -> Aucune vidéo trouvée. Reformule la ligne ou colle directement
+     un lien.
+
+
+-----------------------------------------------------
+À SAVOIR
+-----------------------------------------------------
+YouTube n'autorise pas le téléchargement dans ses conditions
+d'utilisation. Utilise cet outil uniquement pour des contenus que
+tu as le droit de copier ou d'utiliser, et pour un usage personnel.

@@ -1,0 +1,14 @@
+# Mets ici tes musiques, une par ligne.
+# Les lignes qui commencent par # sont ignorées.
+#
+# Tu peux écrire :
+#   - Artiste - Titre
+#   - Nom de l'animé + numéro de l'opening + titre
+#   - un lien YouTube (utilise le bouton Partager sous la vidéo)
+#
+# Exemples (tu peux les effacer) :
+
+Slander - Love Is Gone Dylan Matthew
+Illenium - Crashing Bahari
+Naruto Opening 1 R.O.C.K.S
+https://www.youtube.com/watch?v=yctQRe--q6c
